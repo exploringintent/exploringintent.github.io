@@ -14,4 +14,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
+    {%- for css in page.custom_css %}
+    <link rel="stylesheet" href="{{ css | relative_url }}">
+    {%- endfor %}
+    {%- for js in page.custom_js %}
+    <script defer src="{{ js | relative_url }}"></script>
+    {%- endfor %}
   </head>
