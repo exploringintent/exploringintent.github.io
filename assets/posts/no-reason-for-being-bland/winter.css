@@ -1,0 +1,63 @@
+/* Pixel-art winter scene. The elements are created by winter.js. */
+
+/* Flat sky, so the ground strip blends into the page behind it. */
+body {
+  background: #2a2139;
+}
+
+/*
+ * Both layers sit in the page right above the footer and stick to the bottom of
+ * the screen until the footer scrolls into view. Then the ground rests on it.
+ */
+.winter-back,
+.winter-front {
+  position: sticky;
+  bottom: 0;
+  flex: none;
+  overflow-x: clip;
+  pointer-events: none;
+}
+
+/* On short pages the free space goes above the scene, not below it. */
+.winter-on .site-footer {
+  margin-top: 0;
+}
+
+/* Tree, birds and snow: behind the page and only beside the text column. */
+.winter-back {
+  height: 0;
+  z-index: -1;
+}
+
+/* Ground strip: opaque, so text scrolls under it instead of mixing with it. */
+.winter-front {
+  height: var(--winter-strip);
+  margin-top: auto;
+  z-index: 1;
+}
+
+/* Fade text out just above the strip, across the text column only. */
+.winter-front::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: var(--winter-left);
+  width: var(--winter-width);
+  height: 20px;
+  background: linear-gradient(to top, #2a2139, rgba(42, 33, 57, 0));
+}
+
+.winter-back canvas,
+.winter-front canvas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  image-rendering: pixelated;
+}
+
+@media print {
+  .winter-back,
+  .winter-front {
+    display: none;
+  }
+}
